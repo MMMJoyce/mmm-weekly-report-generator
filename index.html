@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Report Generator</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+        }
+      }
+    </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="header-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <h1>Weekly Report Generator</h1>
+        </header>
+        <main id="main-content">
+            <div id="input-panel">
+                <div class="input-section">
+                    <h2>1. Upload Scorecard & Data</h2>
+                    <div class="file-input-wrapper">
+                        <label for="scorecard-file" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
+                            Upload Weekly Scorecard CSV
+                        </label>
+                        <input type="file" id="scorecard-file" accept=".csv" class="file-input" aria-describedby="scorecard-file-name">
+                        <span id="scorecard-file-name" class="file-name"></span>
+                    </div>
+                     <div class="file-input-wrapper">
+                        <label for="additional-csv-1-file" class="btn btn-secondary">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
+                            Upload Additional Report 1 (CSV)
+                        </label>
+                        <input type="file" id="additional-csv-1-file" accept=".csv" class="file-input" aria-describedby="additional-csv-1-file-name">
+                        <span id="additional-csv-1-file-name" class="file-name"></span>
+                    </div>
+                     <div class="file-input-wrapper">
+                        <label for="additional-csv-2-file" class="btn btn-secondary">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
+                            Upload Additional Report 2 (CSV)
+                        </label>
+                        <input type="file" id="additional-csv-2-file" accept=".csv" class="file-input" aria-describedby="additional-csv-2-file-name">
+                        <span id="additional-csv-2-file-name" class="file-name"></span>
+                    </div>
+                     <div class="file-input-wrapper">
+                        <label for="pdf-file" class="btn btn-secondary">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
+                            Upload Reference PDF (Optional)
+                        </label>
+                        <input type="file" id="pdf-file" accept=".pdf" class="file-input" aria-describedby="pdf-file-name">
+                        <span id="pdf-file-name" class="file-name"></span>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <h2>2. Add Context & Commentary</h2>
+                    <label for="sf-report-input">Department Weekly report paste here</label>
+                    <textarea id="sf-report-input" rows="5" placeholder="Paste or write the department's updates here..."></textarea>
+
+                    <label for="director-chats-input">Director Notes Transcripts</label>
+                    <textarea id="director-chats-input" rows="5" placeholder="Summarize or paste director notes transcripts..."></textarea>
+                </div>
+
+                <div class="input-section">
+                    <h2>2.5. Prioritize Sections (Optional)</h2>
+                    <label for="priority-selection">Select sections to emphasize in the report:</label>
+                    <div id="priority-selection">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-metrics" class="priority-checkbox" data-section="Metrics">
+                            <label for="priority-metrics">📈 Metrics</label>
+                        </div>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-people" class="priority-checkbox" data-section="People">
+                            <label for="priority-people">👥 People</label>
+                        </div>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-risks" class="priority-checkbox" data-section="Issues / Risks">
+                            <label for="priority-risks">⚠️ Issues / Risks</label>
+                        </div>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-priorities" class="priority-checkbox" data-section="Current Priorities">
+                            <label for="priority-priorities">🎯 Current Priorities</label>
+                        </div>
+                         <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-ceo" class="priority-checkbox" data-section="What I Need from CEO">
+                            <label for="priority-ceo">➤ What I Need from CEO</label>
+                        </div>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-wins" class="priority-checkbox" data-section="Key Wins">
+                            <label for="priority-wins">👏 Key Wins</label>
+                        </div>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="priority-next" class="priority-checkbox" data-section="Next Week Focus">
+                            <label for="priority-next">🔜 Next Week Focus</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-section">
+                    <h2>3. Provide Director's Comments</h2>
+                    <label for="additional-comments-input">Additional Comments from Director</label>
+                    <textarea id="additional-comments-input" rows="5" placeholder="Add your final thoughts, or use the voice recorder..."></textarea>
+                    <div id="audio-controls">
+                        <button id="record-button" class="btn btn-secondary" aria-label="Start recording audio comments">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5z"/><path d="M8 8a3 3 0 0 0 3-3V3a3 3 0 0 0-6 0v2a3 3 0 0 0 3 3z"/></svg>
+                            Record Audio
+                        </button>
+                        <button id="stop-button" class="btn btn-secondary" style="display: none;" aria-label="Stop recording audio comments">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-stop-fill" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg>
+                            Stop Recording
+                        </button>
+                        <span id="recording-status"></span>
+                    </div>
+                </div>
+
+                <button id="generate-button" class="btn btn-primary">Generate Report</button>
+            </div>
+
+            <div id="output-panel">
+                <div id="output-header">
+                    <h2>Generated Report</h2>
+                    <div id="output-controls">
+                        <div class="control-group toggle-group">
+                            <span class="toggle-label">Insightful</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="tone-toggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label">Spartan</span>
+                        </div>
+                        <div class="control-group toggle-group">
+                            <span class="toggle-label">Concise</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="length-toggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label">Elaborate</span>
+                        </div>
+                        <button id="copy-button" class="btn btn-secondary" aria-label="Copy report to clipboard">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zM-1 8a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1z"/><path d="M.5 1.5A.5.5 0 0 1 1 1h1a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5zM12 1.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5z"/></svg>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+                <div id="output-content-wrapper">
+                    <div id="report-output">Your generated report will appear here. Provide your data and click "Generate Report" to start.</div>
+                    <div id="loading-overlay" class="hidden">
+                        <div class="spinner"></div>
+                        <p>Generating your report...</p>
+                    </div>
+                </div>
+
+                <div id="ai-insights-panel" class="hidden">
+                    <h3>AI Score & Insights</h3>
+                    <div id="insights-content-wrapper">
+                        <div id="insights-content">
+                            <div id="score-container">
+                                <div class="score-circle">
+                                    <span id="ai-score">--</span>
+                                </div>
+                                <p>Effectiveness Score</p>
+                            </div>
+                            <div id="recommendations-container">
+                                <!-- Recommendations will be populated here -->
+                            </div>
+                        </div>
+                        <div id="insights-loading-overlay" class="hidden">
+                            <div class="spinner"></div>
+                            <p>Analyzing report effectiveness...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

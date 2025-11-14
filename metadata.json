@@ -1,0 +1,7 @@
+{
+  "name": "MMM Weekly Report Generator",
+  "description": "Generate a weekly report for your Leadership based on uploaded files and audio comments.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
